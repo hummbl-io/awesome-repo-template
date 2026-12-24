@@ -8,8 +8,15 @@ on:
 
 jobs:
   docs-check:
-    runs-on: [self-hosted, Linux]
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - name: Check markdown links
-        uses: gaurav-nelson/github-action-markdown-link-check@499c1e7f3637c131334fa8e937c45144f79d72d2 # v1
+        shell: bash
+        run: |
+          git ls-files -z -- '*.md' |
+            xargs -0 -r -n 1 npm exec --yes --package=markdown-link-check@3.8.7 -- markdown-link-check --config mlc_config.json

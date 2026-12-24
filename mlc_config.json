@@ -2,6 +2,9 @@
   "ignorePatterns": [
     {
       "pattern": "^https://www\\.linkedin\\.com"
+    },
+    {
+      "pattern": "\\{\\{|%7B%7B"
     }
   ]
 }
